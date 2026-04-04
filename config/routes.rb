@@ -13,4 +13,5 @@ Rails.application.routes.draw do
 
   resources :companies
   resources :contacts
+  resources :deals
 end

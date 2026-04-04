@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  company: one
+  contact: one
+  title: MyString
+  value: 9.99
+  stage: 1
+  expected_close_on: 2026-04-04
+  follow_up_on: 2026-04-04
+
+two:
+  user: two
+  company: two
+  contact: two
+  title: MyString
+  value: 9.99
+  stage: 1
+  expected_close_on: 2026-04-04
+  follow_up_on: 2026-04-04

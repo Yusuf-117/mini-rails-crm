@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_04_205619) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_04_210321) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -39,6 +39,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_04_205619) do
     t.index ["user_id"], name: "index_contacts_on_user_id"
   end
 
+  create_table "deal_notes", force: :cascade do |t|
+    t.text "body"
+    t.datetime "created_at", null: false
+    t.bigint "deal_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["deal_id"], name: "index_deal_notes_on_deal_id"
+  end
+
+  create_table "deals", force: :cascade do |t|
+    t.bigint "company_id", null: false
+    t.bigint "contact_id", null: false
+    t.datetime "created_at", null: false
+    t.date "expected_close_on"
+    t.date "follow_up_on"
+    t.integer "stage"
+    t.string "title"
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.decimal "value"
+    t.index ["company_id"], name: "index_deals_on_company_id"
+    t.index ["contact_id"], name: "index_deals_on_contact_id"
+    t.index ["user_id"], name: "index_deals_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email", default: "", null: false
@@ -54,4 +78,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_04_205619) do
   add_foreign_key "companies", "users"
   add_foreign_key "contacts", "companies"
   add_foreign_key "contacts", "users"
+  add_foreign_key "deal_notes", "deals"
+  add_foreign_key "deals", "companies"
+  add_foreign_key "deals", "contacts"
+  add_foreign_key "deals", "users"
 end

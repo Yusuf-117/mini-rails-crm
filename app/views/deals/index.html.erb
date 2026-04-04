@@ -1,0 +1,54 @@
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-semibold tracking-tight">Deals</h1>
+      <p class="mt-1 text-sm text-zinc-500">Track opportunities across your pipeline.</p>
+    </div>
+    <%= link_to "New Deal", new_deal_path,
+      class: "rounded-xl bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-800" %>
+  </div>
+  <div class="grid md:grid-cols-2 gap-4">
+    <%= form_with url: deals_path, method: :get, local: true do |f| %>
+      <%= f.text_field :query,
+        value: @query,
+        placeholder: "Search deals...",
+        class: "w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3" %>
+    <% end %>
+    <%= form_with url: deals_path, method: :get, local: true do |f| %>
+      <%= f.select :stage,
+            [["All stages", ""]] + Deal.stages.keys.map { |s| [s.titleize, s] },
+            { selected: @stage },
+            class: "w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3" %>
+    <% end %>
+  </div>
+  <div class="grid gap-4">
+    <% @deals.each do |deal| %>
+      <%= link_to deal, class: "rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm hover:border-zinc-300" do %>
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="flex items-center gap-3">
+              <div class="text-lg font-semibold"><%= deal.title %></div>
+              <span class="rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium">
+                <%= deal.stage.titleize %>
+              </span>
+              <% if deal.overdue? %>
+                <span class="rounded-full bg-red-100 text-red-700 px-3 py-1 text-xs font-medium">
+                  Overdue
+                </span>
+              <% end %>
+            </div>
+            <div class="mt-2 text-sm text-zinc-500">
+              <%= deal.company.name %>
+              <% if deal.contact.present? %>
+                • <%= deal.contact.full_name %>
+              <% end %>
+            </div>
+          </div>
+          <div class="text-lg font-semibold">
+            £<%= deal.value %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

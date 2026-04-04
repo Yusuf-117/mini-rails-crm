@@ -1,6 +1,7 @@
 class Contact < ApplicationRecord
   belongs_to :user
   belongs_to :company
+  has_many :deals, dependent: :nullify
 
   validates :first_name, :last_name, presence: true
 
