@@ -1,0 +1,33 @@
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-semibold tracking-tight">Contacts</h1>
+      <p class="mt-1 text-sm text-zinc-500">Track decision makers and key people.</p>
+    </div>
+    <%= link_to "New Contact", new_contact_path,
+      class: "rounded-xl bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-800" %>
+  </div>
+  <%= form_with url: contacts_path, method: :get, local: true do |f| %>
+    <%= f.text_field :query,
+      value: @query,
+      placeholder: "Search contacts...",
+      class: "w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3" %>
+  <% end %>
+  <div class="grid gap-4">
+    <% @contacts.each do |contact| %>
+      <%= link_to contact, class: "rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm hover:border-zinc-300" do %>
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="text-lg font-semibold"><%= contact.full_name %></div>
+            <div class="mt-1 text-sm text-zinc-500">
+              <%= contact.job_title.presence || "No role" %> at <%= contact.company.name %>
+            </div>
+          </div>
+          <div class="text-sm text-zinc-500">
+            <%= contact.email.presence || "-" %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

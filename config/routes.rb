@@ -12,4 +12,5 @@ Rails.application.routes.draw do
   get "dashboard", to: "dashboard#index"
 
   resources :companies
+  resources :contacts
 end
