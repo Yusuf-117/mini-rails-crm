@@ -1,0 +1,45 @@
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-semibold tracking-tight">Companies</h1>
+      <p class="mt-1 text-sm text-zinc-500">Manage customer organisations and prospects.</p>
+    </div>
+    <%= link_to "New Company", new_company_path,
+      class: "rounded-xl bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-800" %>
+  </div>
+  <%= form_with url: companies_path, method: :get, local: true do |f| %>
+    <%= f.text_field :query,
+      value: @query,
+      placeholder: "Search companies...",
+      class: "w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3" %>
+  <% end %>
+  <div class="rounded-2xl border border-zinc-200 bg-white shadow-sm overflow-hidden">
+    <table class="min-w-full">
+      <thead class="bg-zinc-50 border-b border-zinc-200">
+        <tr>
+          <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">Company</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">Industry</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">Phone</th>
+          <th class="px-6 py-4"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @companies.each do |company| %>
+          <tr class="border-b border-zinc-100">
+            <td class="px-6 py-4">
+              <%= link_to company.name, company, class: "font-medium hover:underline" %>
+              <% if company.website.present? %>
+                <div class="text-sm text-zinc-500"><%= company.website %></div>
+              <% end %>
+            </td>
+            <td class="px-6 py-4 text-sm text-zinc-600"><%= company.industry.presence || "-" %></td>
+            <td class="px-6 py-4 text-sm text-zinc-600"><%= company.phone.presence || "-" %></td>
+            <td class="px-6 py-4 text-right">
+              <%= link_to "Edit", edit_company_path(company), class: "text-sm text-zinc-600 hover:text-zinc-900" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
