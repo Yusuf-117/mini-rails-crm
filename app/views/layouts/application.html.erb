@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Mini Sales CRM</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", type: "module" %>
+  </head>
+  <body class="bg-zinc-100 text-zinc-900">
+    <% if user_signed_in? %>
+      <div class="min-h-screen flex">
+        <aside class="w-64 bg-white border-r border-zinc-200 p-6">
+          <div class="text-xl font-semibold tracking-tight">
+            Mini Sales CRM
+          </div>
+          <nav class="mt-8 space-y-2">
+            <%= link_to "Dashboard", dashboard_path, class: "block rounded-lg px-3 py-2 text-sm font-medium hover:bg-zinc-100" %>
+            <%= link_to "Companies", "#", class: "block rounded-lg px-3 py-2 text-sm font-medium hover:bg-zinc-100" %>
+            <%= link_to "Contacts", "#", class: "block rounded-lg px-3 py-2 text-sm font-medium hover:bg-zinc-100" %>
+            <%= link_to "Deals", "#", class: "block rounded-lg px-3 py-2 text-sm font-medium hover:bg-zinc-100" %>
+            <%= link_to "Pipeline", "#", class: "block rounded-lg px-3 py-2 text-sm font-medium hover:bg-zinc-100" %>
+          </nav>
+          <div class="mt-10 pt-6 border-t border-zinc-200">
+            <div class="text-xs text-zinc-500 mb-3">
+              <%= current_user.email %>
+            </div>
+            <%= button_to "Logout",
+                  destroy_user_session_path,
+                  method: :delete,
+                  class: "w-full rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800" %>
+          </div>
+        </aside>
+        <main class="flex-1 p-8">
+          <%= yield %>
+        </main>
+      </div>
+    <% else %>
+      <div class="min-h-screen flex items-center justify-center">
+        <%= yield %>
+      </div>
+    <% end %>
+  </body>
+</html>
