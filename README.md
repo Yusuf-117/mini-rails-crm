@@ -1,24 +1,59 @@
-# README
+# Mini Sales CRM
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A polished single-user sales CRM built with Rails 8, PostgreSQL, Hotwire, and Tailwind CSS.
 
-Things you may want to cover:
+Designed as a realistic internal SaaS-style tool for managing companies, contacts, deals, follow-ups, and a live drag-and-drop pipeline.
 
-* Ruby version
+## Features
+- Secure authentication with Devise
+- Companies, contacts, and deals CRUD
+- Deal notes and follow-up dates
+- Search and stage filters
+- Interactive drag-and-drop kanban pipeline
+- Real-time dashboard analytics
+- Seeded realistic demo data
+- Responsive Tailwind UI
+- PostgreSQL-backed production-style schema
 
-* System dependencies
+## Tech Stack
+- Ruby on Rails 8
+- PostgreSQL
+- Hotwire (Turbo + Stimulus)
+- Tailwind CSS
+- Devise
+- Propshaft
+- ESBuild
 
-* Configuration
+## Demo Login (after seeding)
+demo@crm.com
+password123
 
-* Database creation
+## Setup
+bundle install
+npm install
+rails db:create
+rails db:migrate
+rails db:seed
+bin/dev
 
-* Database initialization
+## Why this project
 
-* How to run the test suite
+The goal was to create something that feels closer to internal SaaS tooling than plain tutorial CRUD
 
-* Services (job queues, cache servers, search engines, etc.)
+Focus was placed on:
 
-* Deployment instructions
+* workflow speed
+* clean UI
+* realistic seeded data
+* business-centric dashboards
+* strong demo-ability
 
-* ...
+## Future Improvements
+
+* role-based access
+* activity timeline
+* Team collaboration
+* email reminders
+* API integrations
+* reporting exports
+* etc.
