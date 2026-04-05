@@ -2,7 +2,7 @@
   <div class="flex items-center justify-between">
     <div>
       <h1 class="text-3xl font-semibold tracking-tight">Companies</h1>
-      <p class="mt-1 text-sm text-zinc-500">Manage customer organisations and prospects.</p>
+      <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Manage customer organisations and prospects.</p>
     </div>
     <%= link_to "New Company", new_company_path,
       class: "rounded-xl bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-zinc-800" %>
@@ -11,15 +11,15 @@
     <%= f.text_field :query,
       value: @query,
       placeholder: "Search companies...",
-      class: "w-full rounded-2xl border border-zinc-300 bg-white px-4 py-3" %>
+      class: "w-full rounded-2xl border border-zinc-300 bg-white dark:bg-zinc-900 px-4 py-3" %>
   <% end %>
-  <div class="rounded-2xl border border-zinc-200 bg-white shadow-sm overflow-hidden">
+  <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 dark:bg-zinc-900 shadow-sm overflow-hidden">
     <table class="min-w-full">
-      <thead class="bg-zinc-50 border-b border-zinc-200">
+      <thead class="border-zinc-300 dark:border-zinc-700 border-b border-zinc-200">
         <tr>
-          <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">Company</th>
-          <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">Industry</th>
-          <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">Phone</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Company</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Industry</th>
+          <th class="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">Phone</th>
           <th class="px-6 py-4"></th>
         </tr>
       </thead>
@@ -29,7 +29,7 @@
             <td class="px-6 py-4">
               <%= link_to company.name, company, class: "font-medium hover:underline" %>
               <% if company.website.present? %>
-                <div class="text-sm text-zinc-500"><%= company.website %></div>
+                <div class="text-sm text-zinc-500 dark:text-zinc-400"><%= company.website %></div>
               <% end %>
             </td>
             <td class="px-6 py-4 text-sm text-zinc-600"><%= company.industry.presence || "-" %></td>

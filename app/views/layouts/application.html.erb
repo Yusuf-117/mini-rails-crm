@@ -8,10 +8,10 @@
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_include_tag "application", type: "module" %>
   </head>
-  <body class="bg-zinc-100 text-zinc-900">
+  <body data-controller="theme" class="bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-300">
     <% if user_signed_in? %>
       <div class="min-h-screen flex">
-        <aside class="w-64 bg-white border-r border-zinc-200 p-6">
+        <aside class="w-64 bg-white dark:bg-zinc-900 border-r border-zinc-200 p-6">
           <div class="text-xl font-semibold tracking-tight">
             Mini Sales CRM
           </div>
@@ -22,8 +22,16 @@
             <%= link_to "Deals", deals_path, class: "block rounded-lg px-3 py-2 text-sm font-medium hover:bg-zinc-100" %>
             <%= link_to "Pipeline", pipeline_path, class: "block rounded-lg px-3 py-2 text-sm font-medium hover:bg-zinc-100" %>
           </nav>
+          <div class="mt-6">
+            <button
+              data-action="click->theme#toggle"
+              class="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-3 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"
+              >
+              Toggle theme
+            </button>
+          </div>
           <div class="mt-10 pt-6 border-t border-zinc-200">
-            <div class="text-xs text-zinc-500 mb-3">
+            <div class="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
               <%= current_user.email %>
             </div>
             <%= button_to "Logout",

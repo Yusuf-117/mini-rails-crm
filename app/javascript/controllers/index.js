@@ -9,3 +9,6 @@ application.register("hello", HelloController)
 
 import PipelineController from "./pipeline_controller"
 application.register("pipeline", PipelineController)
+
+import ThemeController from "./theme_controller"
+application.register("theme", ThemeController)
