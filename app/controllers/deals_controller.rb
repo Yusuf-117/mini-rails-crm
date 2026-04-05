@@ -1,12 +1,16 @@
 class DealsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_deal, only: %i[show edit update destroy]
+  before_action :set_deal, only: %i[show edit update destroy move_stage]
 
   def index
     @query = params[:query]
     @stage = params[:stage]
 
-    @deals = current_user.deals.includes(:company, :contact, :deal_notes).search(@query).with_stage(@stage).order(created_at: :desc)
+    @deals = current_user.deals
+                         .includes(:company, :contact, :deal_notes)
+                         .search(@query)
+                         .with_stage(@stage)
+                         .order(created_at: :desc)
   end
 
   def show
@@ -43,6 +47,11 @@ class DealsController < ApplicationController
   def destroy
     @deal.destroy
     redirect_to deals_path, notice: "Deal deleted."
+  end
+
+  def move_stage
+    @deal.update!(stage: params[:stage])
+    head :ok
   end
 
   private

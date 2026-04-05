@@ -13,5 +13,9 @@ Rails.application.routes.draw do
 
   resources :companies
   resources :contacts
-  resources :deals
+  resources :deals do
+    patch :move_stage, on: :member
+  end
+
+  get "pipeline", to: "pipeline#index"
 end

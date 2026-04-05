@@ -6,3 +6,6 @@ import { application } from "./application"
 
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
+
+import PipelineController from "./pipeline_controller"
+application.register("pipeline", PipelineController)
