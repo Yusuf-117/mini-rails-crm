@@ -11,7 +11,7 @@
   <body data-controller="theme" class="bg-zinc-100 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-300">
     <% if user_signed_in? %>
       <div class="min-h-screen flex">
-        <aside class="w-64 bg-white dark:bg-zinc-900 border-r border-zinc-200 p-6">
+        <aside class="fixed inset-y-0 left-0 w-64 bg-white dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800 p-6 flex flex-col overflow-y-auto">
           <div class="text-xl font-semibold tracking-tight">
             Mini Sales CRM
           </div>
@@ -30,7 +30,7 @@
               Toggle theme
             </button>
           </div>
-          <div class="mt-10 pt-6 border-t border-zinc-200">
+          <div class="mt-auto pt-6 border-t border-zinc-200">
             <div class="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
               <%= current_user.email %>
             </div>
@@ -40,7 +40,7 @@
                   class: "w-full rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800" %>
           </div>
         </aside>
-        <main class="flex-1 p-8">
+        <main class="flex-1 ml-64 p-8 min-h-screen">
           <% if notice.present? %>
             <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
               <%= notice %>
@@ -50,9 +50,13 @@
         </main>
       </div>
     <% else %>
-      <div class="min-h-screen flex items-center justify-center">
+      <% if controller_name == "home" %>
         <%= yield %>
-      </div>
+      <% else %>
+        <div class="min-h-screen flex items-center justify-center">
+          <%= yield %>
+        </div>
+      <% end %>
     <% end %>
   </body>
 </html>

@@ -1,15 +1,11 @@
 Rails.application.routes.draw do
   devise_for :users
 
+  root "home#index"
+
   authenticated :user do
-    root "dashboard#index", as: :authenticated_root
+    get "dashboard", to: "dashboard#index"
   end
-
-  unauthenticated do
-    root "devise/sessions#new"
-  end
-
-  get "dashboard", to: "dashboard#index"
 
   resources :companies
   resources :contacts

@@ -1,0 +1,64 @@
+<div class="min-h-screen bg-zinc-950 text-white overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/20 via-cyan-500/10 to-purple-600/20"></div>
+  <div class="relative mx-auto max-w-7xl px-6 py-20">
+    <div class="flex items-center justify-between">
+      <div class="text-xl font-semibold tracking-tight">
+        Mini Sales CRM Demo
+      </div>
+      <%= link_to "Login",
+        new_user_session_path,
+        class: "rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-medium backdrop-blur hover:bg-white/20 transition" %>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-16 items-center py-20">
+      <div>
+        <div class="inline-flex rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-xs font-medium text-cyan-300">
+          Rails 8 • Hotwire • PostgreSQL
+        </div>
+        <h1 class="mt-8 text-5xl md:text-6xl font-semibold tracking-tight leading-tight">
+          A modern sales CRM built for fast-moving pipelines.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-zinc-400 leading-8">
+          Manage companies, contacts, deals, follow-ups, and a live drag-and-drop kanban pipeline in a polished Rails SaaS-style workflow.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <%= link_to "Get started",
+            new_user_session_path,
+            class: "rounded-2xl bg-cyan-500 px-6 py-4 text-sm font-semibold text-zinc-950 hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/20" %>
+          <div class="rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-sm text-zinc-300">
+            demo@crm.com / password123
+          </div>
+        </div>
+        <div class="mt-12 flex flex-wrap gap-3">
+          <% ["Kanban Pipeline", "Dashboard Analytics", "Dark Mode", "Hotwire UX", "Realistic Seed Data"].each do |feature| %>
+            <span class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300">
+              <%= feature %>
+            </span>
+          <% end %>
+        </div>
+      </div>
+      <div class="grid gap-6">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+          <div class="text-sm text-zinc-400">Pipeline Value</div>
+          <div class="mt-3 text-4xl font-semibold">£184,000</div>
+          <div class="mt-2 text-sm text-emerald-400">+12% this week</div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            <div class="text-sm text-zinc-400">Active Deals</div>
+            <div class="mt-3 text-3xl font-semibold">27</div>
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+            <div class="text-sm text-zinc-400">Closing This Week</div>
+            <div class="mt-3 text-3xl font-semibold">8</div>
+          </div>
+        </div>
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur">
+          <div class="text-sm text-zinc-400">Interactive Workflow</div>
+          <p class="mt-3 text-zinc-300 leading-7">
+            Move deals across Lead, Qualified, Proposal, Won, and Lost with instant drag-and-drop updates powered by Stimulus and Rails.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
